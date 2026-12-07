@@ -1,0 +1,37 @@
+# Cartes « Fonctionnalités ». `app` = écran ouvert dans la démo interactive.
+- name: Nmap Scan
+  app: nmap
+  icon: wifi
+  summary: Binaire Nmap porté pour Wear OS (ARMv7), exécuté en root via su.
+  points:
+    - Cible IP, plage CIDR ou nom d'hôte
+    - Types de scan -A, -sn, -sV, -sS, -sU
+    - Templates de timing T0 à T5, scripts NSE
+    - Export -oN / -oX / -oG et partage via le web
+
+- name: Searchsploit
+  app: searchsploit
+  icon: search
+  summary: Recherche hors-ligne dans une copie d'Exploit-DB embarquée.
+  points:
+    - Recherche par titre (-t) ou correspondance exacte (-e)
+    - "Fiche détaillée : EDB-ID, CVE, plateforme, chemin"
+    - Envoi direct des services détectés par Nmap
+
+- name: HID
+  app: hid
+  icon: hid
+  summary: La montre se présente comme un clavier et tape un payload.
+  points:
+    - Appairage Bluetooth HID avec l'hôte cible
+    - Payloads au format DuckyScript
+    - Dispositions US, FR (AZERTY), DE
+
+- name: NFC
+  app: nfc
+  icon: nfc
+  summary: Lecture, écriture et émulation de tags RFID/NFC.
+  points:
+    - Lecture UID, ATQA/SAK, enregistrements NDEF
+    - Dump mémoire des cartes MIFARE Classic
+    - Écriture NDEF et émulation (HCE)

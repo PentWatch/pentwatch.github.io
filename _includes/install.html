@@ -1,0 +1,23 @@
+{% assign ins = site.data.install %}
+<section class="section" id="installation">
+  <div class="section-head">
+    <p class="kicker">// installation</p>
+    <h2>Installer PentWatch sur ta montre</h2>
+  </div>
+  <div class="install">
+    <div class="install-req">
+      <h3>Prérequis</h3>
+      <ul>{% for r in ins.requirements %}<li><svg><use href="#i-check"/></svg><span>{{ r }}</span></li>{% endfor %}</ul>
+      {% if site.download_link %}<a class="btn btn-primary" href="{{ site.download_link }}" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg> Télécharger l'APK</a>{% endif %}
+    </div>
+    <ol class="install-steps">
+      {% for s in ins.steps %}
+      <li>
+        <h3>{{ s.title }}</h3>
+        {% if s.text %}<p>{{ s.text }}</p>{% endif %}
+        {% if s.code %}<pre><code>{{ s.code | xml_escape }}</code></pre>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

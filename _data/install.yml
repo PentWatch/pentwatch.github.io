@@ -1,0 +1,19 @@
+# Section « Installation » — ajuste selon votre procédure réelle.
+requirements:
+  - Une montre Wear OS (testée sur la TicWatch Pro 3 Ultra)
+  - Le débogage ADB activé sur la montre
+  - "Accès root (Magisk) recommandé : sans root, Nmap se limite aux scans TCP connect"
+  - adb installé sur votre ordinateur (Android platform-tools)
+
+steps:
+  - title: Activer les options développeur
+    text: "Paramètres → Système → À propos → appuyer 7 fois sur « Numéro de build », puis activer « Débogage ADB » et « Débogage sans fil »."
+  - title: Connecter la montre
+    text: Utiliser l'IP et les ports affichés dans « Débogage sans fil » (l'appairage n'est demandé qu'une fois).
+    code: |-
+      adb pair <IP>:<PORT_APPAIRAGE>
+      adb connect <IP>:<PORT>
+  - title: Installer l'APK
+    code: adb install pentwatch.apk
+  - title: Lancer PentWatch
+    text: Ouvrir l'application depuis la liste des applis et accepter la demande root si vous utilisez Magisk.

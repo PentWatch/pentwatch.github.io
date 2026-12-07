@@ -1,0 +1,21 @@
+<section class="section" id="changelog">
+  <div class="section-head">
+    <p class="kicker">// versions</p>
+    <h2>Changelog</h2>
+  </div>
+  <ol class="timeline">
+    {% for e in site.data.changelog %}
+    <li>
+      <time>{{ e.date }}</time>
+      <div class="tl-card">
+        <h3>{% if e.url %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</h3>
+        <p>{{ e.text }}</p>
+        {% if e.tags %}<p class="tags">{% for t in e.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if site.download_link %}
+  <p class="center"><a class="btn btn-ghost" href="{{ site.download_link }}" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg> Dernière version</a></p>
+  {% endif %}
+</section>

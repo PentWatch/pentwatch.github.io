@@ -1,0 +1,28 @@
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow"><span class="dot"></span> Application Wear OS · Pentest</p>
+    <h1>
+      <span class="hero-brand">{{ site.title }}</span>
+      <span class="hero-tag" data-type="{{ site.tagline }}">{{ site.tagline }}</span>
+    </h1>
+    <p class="hero-desc">{{ site.description }}</p>
+    <div class="hero-cta">
+      {% if site.download_link %}
+      <a class="btn btn-primary" href="{{ site.download_link }}" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg> Télécharger l'APK</a>
+      {% endif %}
+      <a class="btn btn-ghost" href="#demo"><svg><use href="#i-play"/></svg> Voir la démo</a>
+      {% if site.github_username %}
+      <a class="btn btn-link" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> Code source</a>
+      {% endif %}
+    </div>
+    <ul class="hero-tools">
+      {% for f in site.data.features %}<li><svg><use href="#i-{{ f.icon }}"/></svg>{{ f.name }}</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-ring"></div>
+    <div class="hero-ring r2"></div>
+    <div class="hero-glow"></div>
+    <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="" width="512" height="512">
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<section class="section" id="fonctionnement">
+  <div class="section-head">
+    <p class="kicker">// sous le capot</p>
+    <h2>Comment ça marche</h2>
+  </div>
+  <ol class="how">
+    {% for s in site.data.how %}
+    <li>
+      <span class="how-step">{{ s.step }}</span>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.text }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+  <pre class="how-code" aria-label="Exemple de commande"><span class="c-dim"># ce que la montre exécute après « Start Scan »</span>
+<span class="c-prompt">$</span> su -c "{{ site.simulator.package | default: 'com.pentwatch.app' | prepend: '/data/data/' }}/files/bin/nmap -T3 -sV 192.168.1.0/24"
+<span class="c-dim">Starting Nmap {{ site.simulator.nmap_version }} ( https://nmap.org )</span></pre>
+</section>

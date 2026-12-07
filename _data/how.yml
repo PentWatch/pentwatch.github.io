@@ -1,0 +1,16 @@
+# Section « Comment ça marche » — ajuste selon votre implémentation réelle.
+- step: "01"
+  title: Interface Wear OS
+  text: Une interface Material pour Wear OS — listes courbes, chips, défilement à la couronne — pensée pour un écran rond de 1,4 pouce.
+
+- step: "02"
+  title: Commande construite en direct
+  text: Chaque option cochée met à jour la ligne de commande affichée sous le formulaire, exactement celle qui sera exécutée.
+
+- step: "03"
+  title: Exécution root
+  text: L'application demande les droits root via su puis lance le binaire Nmap compilé pour ARMv7 et embarqué dans l'APK.
+
+- step: "04"
+  title: Sortie en temps réel
+  text: stdout est lu ligne par ligne et affiché sur la montre, puis enregistré dans un fichier exportable ou partagé via un mini serveur web.

@@ -1,0 +1,41 @@
+<section class="section demo" id="demo">
+  <div class="section-head">
+    <p class="kicker">// démo interactive</p>
+    <h2>L'interface, comme sur la montre</h2>
+    <p class="lede">Une reproduction fidèle de l'app sur {{ site.device_name | default: 'une montre Wear OS' }}. Touche l'écran, utilise les deux boutons, lance un scan : à droite, la console montre ce que la vraie montre exécute.</p>
+  </div>
+
+  <div class="demo-grid">
+    <aside class="panel demo-guide">
+      <h3>Essayer</h3>
+      <button class="scenario" data-scenario="nmap"><span class="sc-num">1</span><span><b>Scanner le réseau</b><small>nmap -sV 192.168.1.0/24</small></span></button>
+      <button class="scenario" data-scenario="vuln"><span class="sc-num">2</span><span><b>Détecter une faille</b><small>--script vuln sur lab-vm</small></span></button>
+      <button class="scenario" data-scenario="searchsploit"><span class="sc-num">3</span><span><b>Trouver l'exploit</b><small>searchsploit vsftpd 2.3.4</small></span></button>
+      <button class="scenario" data-scenario="hid"><span class="sc-num">4</span><span><b>Injection clavier HID</b><small>payload DuckyScript</small></span></button>
+      <button class="scenario" data-scenario="nfc"><span class="sc-num">5</span><span><b>Lire un badge NFC</b><small>MIFARE Classic 1K</small></span></button>
+
+      <h3 class="mt">Contrôles</h3>
+      <ul class="keys">
+        <li><span class="key-label">Bouton du haut</span><span>accueil</span></li>
+        <li><span class="key-label">Bouton du bas</span><span>retour</span></li>
+        <li><span class="key-label">Glisser →</span><span>retour</span></li>
+        <li><span class="key-label">Molette / glisser</span><span>défiler</span></li>
+      </ul>
+    </aside>
+
+    <div class="demo-stage">
+      {% include watch.html %}
+    </div>
+
+    <aside class="panel demo-console">
+      <div class="console-head">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="console-title">adb logcat</span>
+        <button class="console-clear" type="button" id="pw-console-clear">clear</button>
+      </div>
+      <div class="console-body" id="pw-console" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <p class="demo-note"><svg><use href="#i-shield"/></svg> Démo dans le navigateur : aucune requête réseau n'est envoyée, les résultats proviennent d'un réseau de test fictif.</p>
+</section>

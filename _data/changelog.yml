@@ -1,0 +1,11 @@
+# Ajoute une entrée en haut pour chaque nouvelle version.
+- date: Déc 2026
+  title: Nouveau site web
+  text: Présentation du projet, guide d'installation et démo interactive de l'interface.
+  tags: [Jekyll, JavaScript]
+
+- date: Sep 2026
+  title: Nmap
+  url: https://nmap.org/
+  text: Portage de Nmap pour Wear OS ARMv7.
+  tags: [C, Lua]

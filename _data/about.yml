@@ -1,0 +1,26 @@
+# Section « Le projet »
+intro: >-
+  PentWatch est né d'une idée simple : pendant un audit, un laptop attire l'attention,
+  une montre non. Nous avons donc porté les outils de pentest essentiels sur Wear OS,
+  pour qu'ils tournent directement sur la montre, sans téléphone ni ordinateur.
+
+pillars:
+  - title: Natif sur la montre
+    icon: terminal
+    text: Les outils sont compilés pour ARMv7 et exécutés localement sur la montre. Pas de serveur, pas de relais par le téléphone.
+  - title: Pensé pour le poignet
+    icon: wifi
+    text: Une interface Wear OS conçue pour un écran rond — listes courbes, boutons physiques, commandes construites en quelques gestes.
+  - title: Pédagogique
+    icon: shield
+    text: Un projet étudiant pour apprendre et démontrer, à utiliser en lab, en CTF ou sur des systèmes que vous êtes autorisé à tester.
+
+stats:
+  - value: "4"
+    label: outils intégrés
+  - value: Wear OS
+    label: Android 11+
+  - value: ARMv7
+    label: binaires natifs
+  - value: Root
+    label: recommandé (su)

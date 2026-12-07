@@ -1,0 +1,23 @@
+{% assign a = site.data.about %}
+<section class="section" id="projet">
+  <div class="about">
+    <div class="about-text">
+      <p class="kicker">// le projet</p>
+      <h2>Un kit de pentest qui tient au poignet</h2>
+      <p class="lede">{{ a.intro }}</p>
+      {% if site.device_name %}<p class="device-note"><svg><use href="#i-check"/></svg> Développé et testé sur <strong>{{ site.device_name }}</strong></p>{% endif %}
+    </div>
+    <dl class="stats">
+      {% for s in a.stats %}<div><dt>{{ s.value }}</dt><dd>{{ s.label }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+  <div class="pillars">
+    {% for p in a.pillars %}
+    <article class="pillar">
+      <svg><use href="#i-{{ p.icon }}"/></svg>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>

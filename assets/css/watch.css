@@ -1,0 +1,196 @@
+/* ==========================================================
+   PentWatch — montre (style TicWatch Pro 3 Ultra) + UI Wear OS
+   Boîte de base 580 × 760 px, centre du cadran (290, 380).
+   Écran conçu à 380 px ; mis à l'échelle en JS sur petits écrans.
+   ========================================================== */
+.watch-fit { --D: 380px; position: relative; width: 580px; height: 760px; flex: none; }
+.watch {
+  position: absolute; left: 0; top: 0; width: 580px; height: 760px; transform-origin: 0 0;
+  user-select: none; -webkit-user-select: none;
+  filter: drop-shadow(0 40px 50px rgba(0,0,0,.7));
+}
+.watch-body { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Lunette intérieure crantée + puits noir + écran */
+.knurl {
+  position: absolute; left: 78px; top: 168px; width: 424px; height: 424px; border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 60%, rgba(0,0,0,.55) 100%),
+    repeating-conic-gradient(#323237 0deg 1.1deg, #0c0c0e 1.1deg 2.2deg);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.05);
+}
+.screen-well { position: absolute; left: 93px; top: 183px; width: 394px; height: 394px; border-radius: 50%; background: #000; box-shadow: inset 0 2px 6px rgba(255,255,255,.04); }
+.screen {
+  position: absolute; left: 100px; top: 190px; width: var(--D); height: var(--D);
+  border-radius: 50%; overflow: hidden; background: #000;
+  font-family: "Roboto Flex", "Google Sans", Roboto, system-ui, sans-serif;
+  color: #fff; outline: none; touch-action: pan-y; isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.screen:focus-visible { box-shadow: 0 0 0 2px var(--lav-2, #d0bcff); }
+.glass {
+  position: absolute; left: 93px; top: 183px; width: 394px; height: 394px; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 30% 0%, rgba(255,255,255,.08), transparent 55%),
+    linear-gradient(135deg, transparent 60%, rgba(255,255,255,.025));
+}
+
+/* Poussoirs (2 h et 4 h) — boutons fonctionnels */
+.pusher {
+  position: absolute; left: 290px; top: 360px; width: 50px; height: 40px;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  transform-origin: 0 50%;
+  display: flex; align-items: center;
+  transition: transform .12s ease-out;
+}
+.pusher-top { transform: rotate(-36deg) translateX(246px); }
+.pusher-bottom { transform: rotate(36deg) translateX(246px); }
+.pusher-top:active { transform: rotate(-36deg) translateX(242px); }
+.pusher-bottom:active { transform: rotate(36deg) translateX(242px); }
+.pusher .stem { width: 12px; height: 18px; background: linear-gradient(#0a0a0b, #2b2b30 50%, #0a0a0b); }
+.pusher .cap {
+  width: 30px; height: 40px; border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.16), transparent 30%, transparent 70%, rgba(0,0,0,.6)),
+    repeating-linear-gradient(180deg, #3a3a40 0 2px, #101012 2px 4px);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06);
+}
+.pusher .cap::after { content: none; }
+.pusher:hover .cap { background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 30%, transparent 70%, rgba(0,0,0,.55)),
+    repeating-linear-gradient(180deg, #46464d 0 2px, #141416 2px 4px); }
+.pusher:focus-visible { outline: none; }
+.pusher:focus-visible .cap { box-shadow: 0 0 0 2px var(--lav-2, #d0bcff); }
+
+/* ---------------- Écrans ---------------- */
+.scr { position: absolute; inset: 0; background: #000; border-radius: 50%; overflow: hidden; will-change: transform, opacity; }
+.scr.enter { animation: scrIn .3s cubic-bezier(.2,.8,.2,1); }
+.scr.leave { transition: transform .25s ease-in, opacity .25s ease-in; transform: translateX(100%); opacity: .4; }
+.scr.under { filter: brightness(.6); }
+@keyframes scrIn { from { opacity: 0; transform: scale(.9); } }
+
+.w-time { position: absolute; top: 12px; left: 0; right: 0; text-align: center; z-index: 3; font-size: 17px; font-weight: 600; color: #e8e8e8; letter-spacing: .02em; pointer-events: none; }
+.w-time::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 44px; background: linear-gradient(#000 55%, transparent); z-index: -1; }
+
+.w-list {
+  position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 52px 0 150px; overscroll-behavior: contain;
+}
+.w-list::-webkit-scrollbar { display: none; }
+.w-list > * { flex: none; transform-origin: center; will-change: transform; }
+
+.w-title { font-size: 18px; font-weight: 500; color: #e3e3e3; text-align: center; margin: 4px 0 10px; }
+.w-sub { font-size: 14px; color: #a9a6b3; text-align: center; margin: -6px 0 6px; max-width: 250px; }
+.w-section { font-size: 18px; font-weight: 600; text-align: center; margin: 16px 0 6px; color: #fff; }
+.w-section.small { font-size: 14px; font-weight: 500; color: #bdbac5; margin: 10px 0 2px; }
+
+/* Bouton rond + label (menu PentWatch) */
+.w-app { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; color: #fff; cursor: pointer; padding: 4px; }
+.w-app .disc { width: 82px; height: 82px; border-radius: 50%; background: #e8def8; color: #1d192b; display: grid; place-items: center; transition: transform .12s, background .2s; }
+.w-app .disc svg { width: 32px; height: 32px; }
+.w-app:active .disc { transform: scale(.93); background: #fff; }
+.w-app span { font-size: 19px; font-weight: 500; }
+
+/* Chips */
+.w-chip {
+  width: 300px; min-height: 54px; border-radius: 27px; border: 0; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; padding: 8px 20px; text-align: left;
+  background: #2b2930; color: #e6e1e5; font: 500 17px/1.2 inherit; font-family: inherit;
+  transition: background .2s, transform .1s;
+}
+.w-chip:active { transform: scale(.97); }
+.w-chip .lbl { flex: 1; min-width: 0; }
+.w-chip .lbl small { display: block; font-size: 13px; color: #b8b3c2; font-weight: 400; margin-top: 2px; }
+.w-chip .lbl .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.w-chip .ic { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #fff; color: #1d192b; overflow: hidden; }
+.w-chip .ic img { width: 100%; height: 100%; object-fit: cover; }
+.w-chip .ic svg { width: 22px; height: 22px; }
+.w-chip.on { background: #4f3f8f; }
+.w-chip.primary { background: #e8def8; color: #1d192b; }
+.w-chip.primary .lbl small { color: #4a4458; }
+.w-chip.blue { background: #d3e3fd; color: #041e49; justify-content: center; text-align: center; width: auto; min-width: 150px; }
+.w-chip.center { justify-content: center; text-align: center; }
+.w-chip.disabled { color: #8e8a96; }
+.w-chip.danger { background: #5c2a2a; color: #ffdad6; }
+.w-chip.mono .lbl { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+
+.w-check { width: 22px; height: 22px; flex: none; border: 2px solid #c9c5d0; border-radius: 4px; display: grid; place-items: center; transition: background .15s; }
+.w-check svg { width: 18px; height: 18px; color: #1d192b; opacity: 0; }
+.w-chip.on .w-check { background: #e8def8; border-color: #e8def8; }
+.w-chip.on .w-check svg { opacity: 1; }
+.w-radio { width: 22px; height: 22px; flex: none; border: 2px solid #c9c5d0; border-radius: 50%; display: grid; place-items: center; }
+.w-radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #e8def8; transform: scale(0); transition: transform .15s; }
+.w-chip.on .w-radio { border-color: #e8def8; }
+.w-chip.on .w-radio::after { transform: scale(1); }
+
+/* Champs terminal */
+.w-input-row { width: 290px; display: flex; align-items: center; gap: 6px; font-family: "JetBrains Mono", monospace; font-size: 14px; color: #7ee787; padding: 6px 4px; border-bottom: 1px dashed rgba(126,231,135,.25); }
+.w-input-row input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #7ee787; font: inherit; caret-color: #7ee787; }
+.w-input-row:focus-within { border-bottom-color: #7ee787; }
+.w-cmd { width: 290px; font-family: "JetBrains Mono", monospace; font-size: 12.5px; line-height: 1.45; color: #7ee787; word-break: break-word; text-align: left; }
+.w-cmd::before { content: "$ "; color: #7ee787; }
+.w-out {
+  width: 296px; font-family: "JetBrains Mono", monospace; font-size: 10.5px; line-height: 1.45; color: #7ee787;
+  white-space: pre-wrap; word-break: break-word; text-align: left; min-height: 20px;
+}
+.w-out .e { color: #ff8a80; } .w-out .d { color: #8a8a8a; } .w-out .h { color: #fff; font-weight: 600; } .w-out .v { color: #ffb4ab; }
+.w-out .cursor { display: inline-block; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Lignes info (résultats) */
+.w-kv { width: 286px; display: flex; flex-direction: column; padding: 6px 4px; border-bottom: 1px solid #1f1e24; }
+.w-kv b { font-size: 12px; color: #a9a6b3; font-weight: 500; }
+.w-kv span { font-size: 15px; color: #fff; word-break: break-word; }
+.w-kv span.m { font-family: "JetBrains Mono", monospace; font-size: 13px; color: #7ee787; }
+
+/* Indicateur de défilement courbe */
+.w-indicator { position: absolute; inset: 0; pointer-events: none; z-index: 4; transition: opacity .3s; }
+.w-indicator path { fill: none; stroke-linecap: round; stroke-width: 5; }
+.w-indicator .trk { stroke: #3a3a3e; }
+.w-indicator .thm { stroke: #d8d8dc; }
+
+/* Toast */
+.w-toast {
+  position: absolute; left: 50%; bottom: 44px; transform: translate(-50%, 20px); opacity: 0; z-index: 10;
+  max-width: 250px; margin: 0; padding: 9px 16px; border-radius: 18px; background: #303033; color: #fff; font-size: 14px; text-align: center;
+  transition: opacity .25s, transform .25s; pointer-events: none;
+}
+.w-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------------- Cadran ---------------- */
+.face { cursor: pointer; touch-action: none; }
+.face svg { width: 100%; height: 100%; display: block; }
+
+/* Splash */
+.splash { display: grid; place-items: center; }
+.splash img { width: 74px; height: 74px; animation: splashIn .7s ease-out; border-radius: 50%; }
+@keyframes splashIn { from { opacity: 0; transform: scale(.6); } }
+
+/* Lampe torche */
+.flash { background: #fff; display: grid; place-items: center; color: #999; font-size: 13px; cursor: pointer; }
+
+/* Pulse NFC / HID */
+.w-pulse { position: relative; width: 120px; height: 120px; display: grid; place-items: center; margin: 6px 0; }
+.w-pulse::before, .w-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #d0bcff; animation: ring 1.8s ease-out infinite; }
+.w-pulse::after { animation-delay: .9s; }
+.w-pulse .disc { width: 74px; height: 74px; border-radius: 50%; background: #e8def8; color: #1d192b; display: grid; place-items: center; }
+.w-pulse .disc svg { width: 34px; height: 34px; }
+@keyframes ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+
+.w-ring { position: absolute; inset: 0; z-index: 5; pointer-events: none; transform: rotate(-90deg); }
+.w-ring circle { fill: none; stroke-width: 8; }
+.w-ring .bg { stroke: #222126; }
+.w-ring .fg { stroke: #d0bcff; stroke-linecap: round; transition: stroke-dashoffset .3s; }
+
+.w-status { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #bdbac5; }
+.w-status i { width: 9px; height: 9px; border-radius: 50%; background: #8e8a96; }
+.w-status.ok i { background: #7ee787; box-shadow: 0 0 8px #7ee787; }
+
+.w-table { width: 290px; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #cfcfd4; border-collapse: collapse; }
+.w-table td { padding: 3px 4px; border-bottom: 1px solid #1f1e24; }
+.w-table td:first-child { color: #a9a6b3; }
+.w-table .ok { color: #7ee787; } .w-table .ko { color: #ff8a80; }
+
+/* Applis (All apps) */
+.w-applist .w-chip .ic { background: #e8def8; color: #1d192b; }

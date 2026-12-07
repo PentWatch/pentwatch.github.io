@@ -1,0 +1,18 @@
+<section class="section" id="fonctionnalites">
+  <div class="section-head">
+    <p class="kicker">// outils</p>
+    <h2>Quatre outils au poignet</h2>
+    <p class="lede">Chaque outil tourne directement sur la montre, avec une interface pensée pour l’écran rond.</p>
+  </div>
+  <div class="features">
+    {% for f in site.data.features %}
+    <article class="feature">
+      <div class="feature-icon"><svg><use href="#i-{{ f.icon }}"/></svg></div>
+      <h3>{{ f.name }}</h3>
+      <p>{{ f.summary }}</p>
+      <ul>{% for p in f.points %}<li>{{ p }}</li>{% endfor %}</ul>
+      <button class="feature-open" data-open="{{ f.app }}">Voir dans la démo <svg><use href="#i-arrow"/></svg></button>
+    </article>
+    {% endfor %}
+  </div>
+</section>

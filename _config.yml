@@ -1,0 +1,59 @@
+# ==========================================================
+#  PentWatch — site Jekyll pour GitHub Pages
+#  Modifie les valeurs ci-dessous, le reste du site suit.
+# ==========================================================
+
+title: PentWatch
+tagline: "Turn your wrist into a hacking multi-tool"
+description: >-
+  PentWatch est une application Wear OS de test d'intrusion qui transforme
+  ta montre connectée en arsenal de sécurité compact : reconnaissance réseau
+  avec Nmap, recherche d'exploits avec Searchsploit, attaques HID et tests
+  RFID/NFC, directement depuis ton poignet.
+lang: fr
+
+# Dépôt nommé <user>.github.io  -> baseurl: ""
+# Dépôt de projet (ex: user/pentwatch) -> baseurl: "/pentwatch"
+url: "https://pentwatch.github.io"
+baseurl: ""
+
+github_username: PentWatch
+repository: PentWatch/pentwatch.github.io
+# Lien de téléchargement de l'APK (laisser vide pour masquer le bouton)
+download_link: https://gofile.io/d/TZj6T102
+# email: contact@example.com
+
+team_description: >-
+  PentWatch est un projet scolaire annuel créé par un groupe d'étudiants
+  (trois geeks) passionnés de cybersécurité et de cookies.
+
+# Montre utilisée pour le développement / les tests
+device_name: TicWatch Pro 3 Ultra
+
+# Démo interactive : valeurs affichées dans la console « coulisses »
+simulator:
+  package: com.pentwatch.app
+  nmap_version: "7.95"
+  device_ip: 192.168.1.57
+
+# Afficher / masquer les sections
+sections:
+  about: true
+  features: true
+  demo: true
+  how_it_works: true
+  install: true
+  changelog: true
+  team: true
+
+markdown: kramdown
+plugins: []
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - node_modules
+  - .jekyll-cache

@@ -1,0 +1,9 @@
+<section class="section team" id="equipe">
+  <img src="{{ '/assets/img/logo-sm.png' | relative_url }}" alt="" width="96" height="96">
+  <h2>L'équipe</h2>
+  <p class="lede">{{ site.team_description }}</p>
+  <div class="team-links">
+    {% if site.github_username %}<a class="btn btn-ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>{% endif %}
+    {% if site.email %}<a class="btn btn-ghost" href="mailto:{{ site.email }}">Contact</a>{% endif %}
+  </div>
+</section>

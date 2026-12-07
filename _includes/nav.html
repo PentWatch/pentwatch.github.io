@@ -1,0 +1,22 @@
+<header class="nav" id="top">
+  <a class="nav-brand" href="{{ '/' | relative_url }}">
+    <img src="{{ '/assets/img/logo-sm.png' | relative_url }}" alt="" width="34" height="34">
+    <span>{{ site.title }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    {% if site.sections.about %}<a href="#projet">Projet</a>{% endif %}
+    {% if site.sections.features %}<a href="#fonctionnalites">Outils</a>{% endif %}
+    {% if site.sections.demo %}<a href="#demo">Démo</a>{% endif %}
+    {% if site.sections.install %}<a href="#installation">Installation</a>{% endif %}
+    {% if site.sections.changelog %}<a href="#changelog">Changelog</a>{% endif %}
+    {% if site.sections.team %}<a href="#equipe">Équipe</a>{% endif %}
+  </nav>
+  <div class="nav-actions">
+    {% if site.github_username %}
+    <a class="icon-btn" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+    {% endif %}
+    {% if site.download_link %}
+    <a class="btn btn-primary btn-sm" href="{{ site.download_link }}" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg><span>APK</span></a>
+    {% endif %}
+  </div>
+</header>

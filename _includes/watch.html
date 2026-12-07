@@ -1,0 +1,82 @@
+<!-- Montre inspirée de la TicWatch Pro 3 Ultra : boîtier noir, lunette graduée, 2 poussoirs -->
+<div class="watch-fit" id="pw-fit">
+  <div class="watch" id="pw-watch">
+    <button class="pusher pusher-top" id="pw-crown" type="button" aria-label="Bouton du haut : accueil"><span class="stem"></span><span class="cap"></span></button>
+    <button class="pusher pusher-bottom" id="pw-side" type="button" aria-label="Bouton du bas : retour"><span class="stem"></span><span class="cap"></span></button>
+
+    <svg class="watch-body" viewBox="0 0 580 760" aria-hidden="true">
+      <defs>
+        <pattern id="strapPat" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+          <rect width="12" height="12" fill="#1e1e22"/>
+          <rect width="5" height="12" fill="#0c0c0e"/>
+        </pattern>
+        <linearGradient id="strapShade" x1="0" x2="1">
+          <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+          <stop offset=".18" stop-color="#000" stop-opacity="0"/>
+          <stop offset=".82" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+        </linearGradient>
+        <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="fadeBottom" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="mTop"><rect x="0" y="0" width="580" height="240" fill="url(#fadeTop)"/></mask>
+        <mask id="mBottom"><rect x="0" y="520" width="580" height="240" fill="url(#fadeBottom)"/></mask>
+        <linearGradient id="lugGrad" x1="0" x2="1">
+          <stop offset="0" stop-color="#0a0a0b"/>
+          <stop offset=".12" stop-color="#2a2a2e"/>
+          <stop offset=".3" stop-color="#17171a"/>
+          <stop offset=".7" stop-color="#17171a"/>
+          <stop offset=".88" stop-color="#2a2a2e"/>
+          <stop offset="1" stop-color="#0a0a0b"/>
+        </linearGradient>
+        <radialGradient id="caseGrad" cx=".35" cy=".25" r=".9">
+          <stop offset="0" stop-color="#3a3a3f"/>
+          <stop offset=".45" stop-color="#1a1a1d"/>
+          <stop offset="1" stop-color="#08080a"/>
+        </radialGradient>
+        <radialGradient id="bezelGrad" cx=".5" cy=".3" r=".75">
+          <stop offset="0" stop-color="#1c1c20"/>
+          <stop offset="1" stop-color="#0b0b0d"/>
+        </radialGradient>
+      </defs>
+
+      <!-- bracelet -->
+      <g mask="url(#mTop)">
+        <rect x="170" y="0" width="240" height="240" rx="18" fill="url(#strapPat)"/>
+        <rect x="170" y="0" width="240" height="240" fill="url(#strapShade)"/>
+      </g>
+      <g mask="url(#mBottom)">
+        <rect x="170" y="520" width="240" height="240" rx="18" fill="url(#strapPat)"/>
+        <rect x="170" y="520" width="240" height="240" fill="url(#strapShade)"/>
+      </g>
+
+      <!-- cornes -->
+      <rect x="128" y="100" width="324" height="560" rx="84" fill="url(#lugGrad)"/>
+      <rect x="168" y="96" width="244" height="40" rx="10" fill="#0e0e10"/>
+      <rect x="168" y="624" width="244" height="40" rx="10" fill="#0e0e10"/>
+
+      <!-- boîtier -->
+      <circle cx="290" cy="380" r="256" fill="url(#caseGrad)"/>
+      <circle cx="290" cy="380" r="255" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/>
+
+      <!-- lunette graduée -->
+      <circle cx="290" cy="380" r="244" fill="url(#bezelGrad)"/>
+      <circle cx="290" cy="380" r="243" fill="none" stroke="rgba(255,255,255,.06)"/>
+      <g font-family="Chakra Petch, Roboto Flex, sans-serif" font-size="15" font-weight="600" fill="#e6e6e6" text-anchor="middle" letter-spacing="1">
+        {% for i in (0..11) %}{% assign m = i | times: 5 %}{% assign a = i | times: 30 %}
+        <text x="290" y="157" transform="rotate({{ a }} 290 380)">{% if m < 10 %}0{% endif %}{{ m }}</text>
+        <circle cx="290" cy="152" r="2.2" transform="rotate({{ a | plus: 15 }} 290 380)"/>{% endfor %}
+      </g>
+    </svg>
+
+    <div class="knurl"></div>
+    <div class="screen-well"></div>
+    <div class="screen" id="pw-screen" tabindex="0" aria-label="Écran de la montre"></div>
+    <div class="glass"></div>
+  </div>
+</div>

@@ -1,0 +1,178 @@
+# ==========================================================
+#  Données FICTIVES du simulateur — rien n'est réellement scanné.
+#  Modifie librement : le simulateur relit ce fichier à chaque build.
+# ==========================================================
+
+network:
+  subnet: 192.168.1.0/24
+  hosts:
+    - ip: 192.168.1.1
+      hostname: router.lan
+      mac: "A4:91:B1:3C:0E:21"
+      vendor: Technicolor
+      latency: 0.0031
+      os: { type: "general purpose|router", running: "Linux 4.X|5.X", details: "Linux 4.15 - 5.8" }
+      tcp:
+        - { port: 53, service: domain, version: "dnsmasq 2.80" }
+        - { port: 80, service: http, version: "lighttpd 1.4.59", script: ["|_http-title: Gateway - Login"] }
+        - { port: 443, service: ssl/http, version: "lighttpd 1.4.59", script: ["|_ssl-date: TLS randomness does not represent time"] }
+      udp:
+        - { port: 53, service: domain }
+        - { port: 67, service: dhcps }
+
+    - ip: 192.168.1.10
+      hostname: nas.lan
+      mac: "00:11:32:8F:4A:10"
+      vendor: Synology Incorporated
+      latency: 0.0048
+      os: { type: "general purpose|storage-misc", running: "Linux 3.X|4.X", details: "Linux 3.10 - 4.11" }
+      tcp:
+        - { port: 22, service: ssh, version: "OpenSSH 7.2p2 Ubuntu 4ubuntu2.10 (Ubuntu Linux; protocol 2.0)", search: "OpenSSH 7.2p2" }
+        - { port: 139, service: netbios-ssn, version: "Samba smbd 3.X - 4.X (workgroup: WORKGROUP)" }
+        - { port: 445, service: netbios-ssn, version: "Samba smbd 4.3.11-Ubuntu (workgroup: WORKGROUP)" }
+        - { port: 5000, service: http, version: "nginx", script: ["|_http-title: Synology DiskStation"] }
+      udp:
+        - { port: 137, service: netbios-ns }
+
+    - ip: 192.168.1.23
+      hostname: printer.lan
+      mac: "3C:2A:F4:91:77:02"
+      vendor: Brother Industries
+      latency: 0.0122
+      os: { type: printer, running: "Brother embedded", details: "Brother HL-L2350DW printer" }
+      tcp:
+        - { port: 80, service: http, version: "Debut embedded httpd 1.20", script: ["|_http-title: Brother HL-L2350DW series"] }
+        - { port: 515, service: printer }
+        - { port: 631, service: ipp, version: "CUPS 2.2" }
+        - { port: 9100, service: jetdirect }
+      udp:
+        - { port: 161, service: snmp }
+
+    - ip: 192.168.1.42
+      hostname: lab-vm.lan
+      mac: "08:00:27:5B:C1:42"
+      vendor: Oracle VirtualBox virtual NIC
+      latency: 0.0019
+      os: { type: general purpose, running: "Linux 2.6.X", details: "Linux 2.6.9 - 2.6.33" }
+      tcp:
+        - port: 21
+          service: ftp
+          version: "vsftpd 2.3.4"
+          search: "vsftpd 2.3.4"
+          script: ["|_ftp-anon: Anonymous FTP login allowed (FTP code 230)"]
+          vuln:
+            - "| ftp-vsftpd-backdoor:"
+            - "|   VULNERABLE:"
+            - "|   vsFTPd version 2.3.4 backdoor"
+            - "|     State: VULNERABLE (Exploitable)"
+            - "|     IDs:  CVE:CVE-2011-2523"
+            - "|_    Disclosure date: 2011-07-03"
+        - { port: 22, service: ssh, version: "OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)" }
+        - port: 80
+          service: http
+          version: "Apache httpd 2.2.8 ((Ubuntu) DAV/2)"
+          script: ["|_http-title: Metasploitable2 - Linux", "|_http-server-header: Apache/2.2.8 (Ubuntu) DAV/2"]
+        - { port: 139, service: netbios-ssn, version: "Samba smbd 3.X - 4.X (workgroup: WORKGROUP)" }
+        - { port: 445, service: netbios-ssn, version: "Samba smbd 3.0.20-Debian (workgroup: WORKGROUP)", search: "Samba 3.0.20" }
+        - { port: 3306, service: mysql, version: "MySQL 5.0.51a-3ubuntu5" }
+        - { port: 6667, service: irc, version: "UnrealIRCd", allports: true }
+      udp:
+        - { port: 53, service: domain }
+        - { port: 137, service: netbios-ns }
+
+    - ip: 192.168.1.57
+      hostname: pentwatch.lan
+      mac: "DC:E5:5B:11:57:00"
+      vendor: Google
+      latency: 0.0001
+      self: true
+      os: { type: phone, running: "Google Android 11.X", details: "Wear OS 3 (Android 11)" }
+      tcp: []
+      udp: []
+
+    - ip: 192.168.1.66
+      hostname: desktop-lab01.lan
+      mac: "B4:2E:99:0A:66:01"
+      vendor: Giga-byte Technology
+      latency: 0.0057
+      os: { type: general purpose, running: "Microsoft Windows 7|2008", details: "Microsoft Windows 7 SP1" }
+      tcp:
+        - { port: 135, service: msrpc, version: "Microsoft Windows RPC" }
+        - { port: 139, service: netbios-ssn, version: "Microsoft Windows netbios-ssn" }
+        - port: 445
+          service: microsoft-ds
+          version: "Microsoft Windows 7 - 10 microsoft-ds (workgroup: WORKGROUP)"
+          search: "EternalBlue"
+          vuln:
+            - "| smb-vuln-ms17-010:"
+            - "|   VULNERABLE:"
+            - "|   Remote Code Execution vulnerability in Microsoft SMBv1 servers (ms17-010)"
+            - "|     State: VULNERABLE"
+            - "|     IDs:  CVE:CVE-2017-0143"
+            - "|_    Risk factor: HIGH"
+        - { port: 3389, service: ms-wbt-server, version: "Microsoft Terminal Services" }
+      udp:
+        - { port: 137, service: netbios-ns }
+
+# Échantillon d'entrées Exploit-DB (titres publics) pour la démo Searchsploit
+exploits:
+  - { id: 49757, title: "vsftpd 2.3.4 - Backdoor Command Execution", type: remote, platform: unix, path: unix/remote/49757.py, cve: CVE-2011-2523, date: 2021-04-12 }
+  - { id: 17491, title: "vsftpd 2.3.4 - Backdoor Command Execution (Metasploit)", type: remote, platform: unix, path: unix/remote/17491.rb, cve: CVE-2011-2523, date: 2011-07-05 }
+  - { id: 16320, title: "Samba 3.0.20 < 3.0.25rc3 - 'Username' map script' Command Execution (Metasploit)", type: remote, platform: unix, path: unix/remote/16320.rb, cve: CVE-2007-2447, date: 2010-05-17 }
+  - { id: 40136, title: "OpenSSH 7.2p2 - Username Enumeration", type: remote, platform: linux, path: linux/remote/40136.py, cve: CVE-2016-6210, date: 2016-07-18 }
+  - { id: 45233, title: "OpenSSH 2.3 < 7.7 - Username Enumeration", type: remote, platform: linux, path: linux/remote/45233.py, cve: CVE-2018-15473, date: 2018-08-20 }
+  - { id: 36742, title: "ProFTPd 1.3.5 - File Copy", type: remote, platform: linux, path: linux/remote/36742.txt, cve: CVE-2015-3306, date: 2015-04-13 }
+  - { id: 42315, title: "Microsoft Windows 7/2008 R2 - 'EternalBlue' SMB Remote Code Execution (MS17-010)", type: remote, platform: windows, path: windows/remote/42315.py, cve: CVE-2017-0144, date: 2017-07-10 }
+  - { id: 34900, title: "Apache mod_cgi - 'Shellshock' Remote Command Injection", type: remote, platform: linux, path: linux/remote/34900.py, cve: CVE-2014-6271, date: 2014-09-25 }
+  - { id: 50383, title: "Apache HTTP Server 2.4.49 - Path Traversal & Remote Code Execution (RCE)", type: webapps, platform: multiple, path: multiple/webapps/50383.sh, cve: CVE-2021-41773, date: 2021-10-06 }
+  - { id: 1518, title: "MySQL 4.x/5.0 (Linux) - User-Defined Function (UDF) Dynamic Library (2)", type: local, platform: linux, path: linux/local/1518.c, cve: "", date: 2006-02-20 }
+  - { id: 39161, title: "Rejetto HTTP File Server (HFS) 2.3.x - Remote Command Execution (2)", type: remote, platform: windows, path: windows/remote/39161.py, cve: CVE-2014-6287, date: 2016-01-04 }
+
+# Hôtes Bluetooth proposés à l'appairage HID
+hid_hosts:
+  - { name: DESKTOP-LAB01, mac: "B4:2E:99:0A:66:7F" }
+  - { name: MacBook-Pro, mac: "F0:18:98:44:12:AB" }
+  - { name: ubuntu-lab, mac: "00:1A:7D:DA:71:13" }
+
+# Payloads HID (DuckyScript) — volontairement inoffensifs
+hid_payloads:
+  - name: Hello World
+    desc: Ouvre le Bloc-notes et tape un message
+    script: ["DELAY 500", "GUI r", "DELAY 300", "STRING notepad", "ENTER", "DELAY 700", "STRING Hello from PentWatch!", "ENTER"]
+  - name: Open URL
+    desc: Ouvre le site du projet
+    script: ["GUI r", "DELAY 300", "STRING https://pentwatch.github.io", "ENTER"]
+  - name: Lock screen
+    desc: Verrouille la session
+    script: ["GUI l"]
+  - name: System info
+    desc: Affiche les infos système
+    script: ["GUI r", "DELAY 300", "STRING cmd", "ENTER", "DELAY 600", "STRING systeminfo", "ENTER"]
+
+# Tags NFC « présentés » à la montre, dans l'ordre
+nfc_tags:
+  - name: Badge accès
+    type: MIFARE Classic 1K
+    tech: [NfcA, MifareClassic, NdefFormatable]
+    uid: "04:A2:3B:5C"
+    atqa: "0x0004"
+    sak: "0x08"
+    memory: "1024 bytes · 16 sectors"
+    ndef: []
+    classic: true
+  - name: Sticker NTAG
+    type: NTAG215
+    tech: [NfcA, MifareUltralight, Ndef]
+    uid: "04:5E:91:1A:C2:6B:80"
+    atqa: "0x0044"
+    sak: "0x00"
+    memory: "504 bytes"
+    ndef: ["URI: https://pentwatch.github.io"]
+  - name: Carte transport
+    type: MIFARE DESFire EV1
+    tech: [NfcA, IsoDep]
+    uid: "04:3F:7A:D2:11:90:80"
+    atqa: "0x0344"
+    sak: "0x20"
+    memory: "4096 bytes"
+    ndef: []
